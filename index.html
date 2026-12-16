@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8">
+		<title>Youfuck オンラインインタプリタ</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<link rel="icon" href="youfuck.ico" sizes="16x16">
+		<link rel="stylesheet" href="index.css">
+		<script src="youfuck.js"></script>
+		<script src="youfuck_web.js"></script>
+	</head>
+	<body>
+		<h1>Youfuck オンラインインタプリタ</h1>
+		<p>
+			ブラウザ上で処理し、データは外部に送信しません。
+		</p>
+		<h2>ソースコード</h2>
+		<p>
+			<textarea id="codeArea" rows="5" cols="80"></textarea>
+		</p>
+		<h2>入力</h2>
+		<p>
+			<textarea id="inputArea" rows="5" cols="80"></textarea>
+		</p>
+		<p>
+			<button type="button" id="runButton" disabled>実行</button>
+			<button type="button" id="stopButton" disabled>中止</button>
+		</p>
+		<h2>出力</h2>
+		<p>
+			<textarea id="outputArea" rows="5" cols="80" readonly></textarea>
+		</p>
+		<h2>実行設定</h2>
+		<ul>
+			<li>
+				要素サイズ：
+				<label for="elemSize8">
+					<input type="radio" name="elemSize" id="elemSize8" checked>
+					8ビット
+				</label>
+				<label for="elemSize32">
+					<input type="radio" name="elemSize" id="elemSize32">
+					32ビット
+				</label>
+			</li>
+			<li>
+				EOF時の入力：
+				<label for="eof0">
+					<input type="radio" name="eof" id="eof0" checked>
+					0
+				</label>
+				<label for="eofm1">
+					<input type="radio" name="eof" id="eofm1">
+					-1
+				</label>
+			</li>
+			<li>
+				入力値：
+				<label for="inputTypeByte">
+					<input type="radio" name="inputType" id="inputTypeByte" checked>
+					バイト (UTF-8)
+				</label>
+				<label for="inputTypeCodePoint">
+					<input type="radio" name="inputType" id="inputTypeCodePoint">
+					Unicodeコードポイント
+				</label>
+			</li>
+			<li>
+				出力値：
+				<label for="outputTypeByte">
+					<input type="radio" name="outputType" id="outputTypeByte" checked>
+					バイト (UTF-8)
+				</label>
+				<label for="outputTypeCodePoint">
+					<input type="radio" name="outputType" id="outputTypeCodePoint">
+					Unicodeコードポイント
+				</label>
+			</li>
+		</ul>
+		<h2>命令一覧</h2>
+		<table id="insnTable">
+			<thead>
+				<tr><th>命令</th><th>BF</th><th>動作</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>FU</td><td>+</td><td>インクリメント</td></tr>
+				<tr><td>FK</td><td>-</td><td>デクリメント</td></tr>
+				<tr><td>CU</td><td>&gt;</td><td>次のデータへ</td></tr>
+				<tr><td>CK</td><td>&lt;</td><td>前のデータへ</td></tr>
+				<tr><td>YU</td><td>[</td><td>ループ起点</td></tr>
+				<tr><td>YK</td><td>]</td><td>ループ終点</td></tr>
+				<tr><td>OU</td><td>,</td><td>入力</td></tr>
+				<tr><td>OK</td><td>.</td><td>出力</td></tr>
+			</tbody>
+		</table>
+		<p>
+			<a href="https://github.com/mikecat/youfuck">GitHubリポジトリ</a>
+		</p>
+	</body>
+</html>
